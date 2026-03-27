@@ -1,0 +1,48 @@
+.login-section {
+  font-size: 1.2rem;
+  max-width: 90vw;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  margin: auto;
+  height: 50vh;
+  color: green;
+}
+.login-form {
+  display: flex;
+  gap: 1rem;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  input {
+    border: 2px solid green;
+    min-height: 3.5rem;
+    width: 30rem;
+    padding-left: 10px;
+    border-radius: 1rem;
+  }
+  button {
+    font-size: 1.2rem;
+    border: none;
+    width: 10rem;
+    height: 3rem;
+    border-radius: 20px;
+    color: whitesmoke;
+    background-color: rgb(15, 66, 15);
+  }
+  button:hover {
+    background-color: whitesmoke;
+    color: green;
+    border: 2px solid green;
+  }
+}
+
+@media only screen and (max-width: 600px) {
+  .login-form {
+    width: 90vw;
+    input {
+      max-width: 20rem;
+    }
+  }
+}
