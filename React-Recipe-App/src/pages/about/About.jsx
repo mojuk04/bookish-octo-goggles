@@ -1,7 +1,7 @@
 import "./about.css";
 
 const About = () => {
-  return <div>About</div>;
+  return <div>Welcome to the about page</div>;
 };
 
 export default About;

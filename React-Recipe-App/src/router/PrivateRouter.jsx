@@ -1,10 +1,14 @@
-import { Outlet, Navigate } from "react-router-dom";
+import { Outlet, Navigate, useLocation } from "react-router-dom";
 
 const PrivateRouter = () => {
-  const user = localStorage.getItem("user");
-  console.log(user);
+  const userName = localStorage.getItem("username");
+  const location = useLocation();
 
-  return <div> {user ? <Outlet /> : <Navigate to="/login" />} </div>;
+  return userName ? (
+    <Outlet />
+  ) : (
+    <Navigate to="/login" state={{ from: location }} replace />
+  );
 };
 
 export default PrivateRouter;

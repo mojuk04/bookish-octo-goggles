@@ -1,33 +1,23 @@
-.navigation {
-  min-height: 5rem;
-  align-items: center;
-  background-color: rgb(7, 65, 7);
-  color: whitesmoke;
-  font-size: 1.2rem;
-  padding: 0 4rem;
+nav {
+  min-height: 4.5rem;
   display: flex;
   justify-content: space-between;
+  align-items: center;
+  padding: 0 4rem;
+  background-color: green;
+  color: white;
 }
 .nav-links {
-  display: flex;
-  justify-content: space-between;
   width: 15rem;
+  display: flex;
+  justify-content: space-around;
 }
 .nav-link {
-  color: white;
   text-decoration: none;
+  font-size: 1.2rem;
+  color: white;
 }
-
 .active {
   font-weight: bold;
   border-bottom: 1px solid;
-}
-
-@media only screen and (max-width: 600px) {
-  .navigation {
-    padding: 0;
-  }
-  .nav-links {
-    justify-content: space-evenly;
-  }
 }

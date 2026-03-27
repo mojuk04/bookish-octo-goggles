@@ -1,25 +1,31 @@
-import { useState } from "react";
-import "./home.css";
 import Header from "../../components/header/Header";
 import Card from "../../components/card/Card";
+import { useState } from "react";
 
 const Home = () => {
-  const apiKey = "5eb141db4aaf46bc83528dee5ae91e8d";
-  const [query, setQuery] = useState("");
   const [recipes, setRecipes] = useState([]);
+  const [query, setQuery] = useState("");
+  const apiKey = "3788f31e0658482abf5667501f96dca0";
+  const apiUrl = `https://api.spoonacular.com/recipes/complexSearch?apiKey=${apiKey}&query=${query}&maxFat=25&number=10`;
 
-  async function getRecipes() {
-    const url = `https://api.spoonacular.com/recipes/complexSearch?query=${query}&apiKey=${apiKey}`;
-    fetch(url)
-      .then((res) => res.json())
-      .then((data) => setRecipes(data.results));
-  }
+  const getRecipe = async (e) => {
+    e.preventDefault();
+    const response = await fetch(apiUrl);
+    const data = await response.json();
+    setRecipes(data.results);
+    setQuery("");
+  };
 
   return (
-    <section className="home-section">
-      <Header query={query} setQuery={setQuery} getRecipes={getRecipes} />
-      <Card recipes={recipes} setRecipes={setRecipes} />
-    </section>
+    <>
+      <Header
+        getRecipe={getRecipe}
+        query={query}
+        setQuery={setQuery}
+        recipes={recipes}
+      />
+      <Card recipes={recipes} />
+    </>
   );
 };
 
