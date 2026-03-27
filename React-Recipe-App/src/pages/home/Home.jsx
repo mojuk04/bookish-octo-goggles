@@ -5,7 +5,8 @@ import { useState } from "react";
 const Home = () => {
   const [recipes, setRecipes] = useState([]);
   const [query, setQuery] = useState("");
-  const apiKey = "3788f31e0658482abf5667501f96dca0";
+  const apiKey = import.meta.env.VITE_API_KEY;
+  
   const apiUrl = `https://api.spoonacular.com/recipes/complexSearch?apiKey=${apiKey}&query=${query}&maxFat=25&number=10`;
 
   const getRecipe = async (e) => {
